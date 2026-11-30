@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController characterController; 
     [SerializeField] private float speed; 
     private float gravity = -9.8f;  
-    public bool isShooting = false; 
+    public bool isShooting; 
     private InputAction mouseScreenPosition;
 
 
@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
         moveInput = InputSystem.actions.FindAction("Move");
         mouseScreenPosition = InputSystem.actions.FindAction("Point");
         characterController = GetComponent<CharacterController>();
+
     }
 
 
@@ -33,7 +34,7 @@ public class PlayerController : MonoBehaviour
         {
             transform.LookAt(shootingLookPosition);   
         }
-        else
+       else
         {
             characterController.Move(movement * speed * Time.deltaTime);
             transform.LookAt(transform.position+targetLook);

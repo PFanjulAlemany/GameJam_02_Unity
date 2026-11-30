@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public GameObject player;
+    [SerializeField] private GameObject playerPrefab;
+    public GameObject player = null;
     public GameObject projectile;
     public Camera mainCamera; 
     public static GameManager _instance; 
@@ -32,7 +33,7 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
-        Instantiate(player);
+        player = Instantiate(playerPrefab);
     }
 
 
