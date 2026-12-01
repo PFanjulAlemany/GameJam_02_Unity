@@ -4,7 +4,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
     public GameObject player = null;
-    public GameObject projectile;
+    [SerializeField] private GameObject projectilePrefab;
     public Camera mainCamera; 
     public static GameManager _instance; 
     public static GameManager instance  
@@ -40,5 +40,11 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public GameObject instantiateProjectile(Vector3 position)
+    {
+        GameObject projectile = Instantiate(projectilePrefab, position, Quaternion.identity);
+        return projectile;
     }
 }

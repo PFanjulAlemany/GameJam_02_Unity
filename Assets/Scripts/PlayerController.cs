@@ -8,13 +8,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed; 
     private float gravity = -9.8f;  
     public bool isShooting; 
-    private InputAction mouseScreenPosition;
+    public Vector3 shootingLookPosition; 
 
 
     void Start()
     {
         moveInput = InputSystem.actions.FindAction("Move");
-        mouseScreenPosition = InputSystem.actions.FindAction("Point");
         characterController = GetComponent<CharacterController>();
 
     }
@@ -22,17 +21,14 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Vector2 mousePosition = mouseScreenPosition.ReadValue<Vector2>();
-        Vector3 mouseWorldPosition = GameManager.instance.mainCamera.ScreenToWorldPoint(mousePosition);
-        Vector3 shootingLookPosition = new Vector3 (mouseWorldPosition.x, 0, mouseWorldPosition.z);
-
         Vector2 movementRead =  moveInput.ReadValue<Vector2>();
         Vector3 movement = new Vector3(movementRead.x, gravity, movementRead.y);
         Vector3 targetLook = new Vector3(movementRead.x, 0, movementRead.y);
 
         if(isShooting)
         {
-            transform.LookAt(shootingLookPosition);   
+            
+           // transform.LookAt(shootingLookPosition);   
         }
        else
         {

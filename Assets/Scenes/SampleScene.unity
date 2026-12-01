@@ -576,7 +576,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerPrefab: {fileID: 7037853969742692193, guid: a815a22d47c537b4d8ec7e82483b72cd, type: 3}
   player: {fileID: 0}
-  projectile: {fileID: 6570809013666304526, guid: 5b9cd4a985a71f848b48129ad78e6f2e, type: 3}
+  projectilePrefab: {fileID: 6570809013666304526, guid: 5b9cd4a985a71f848b48129ad78e6f2e, type: 3}
   mainCamera: {fileID: 330585545}
 --- !u!4 &876001744
 Transform:
