@@ -35,7 +35,7 @@ public class ProjectileSpawner : MonoBehaviour
             canShoot=false;
             cooldownTimer = shootCooldown;
             GameManager.instance.player.GetComponent<PlayerController>().isShooting = true; 
-            Instantiate(GameManager.instance.projectile, transform.position , Quaternion.identity);    
+            Instantiate(GameManager.instance.projectile, transform.position + GameManager.instance.player.transform.forward/2 , Quaternion.identity);    
         }
     }
 }
