@@ -42,29 +42,31 @@ public class ProjectileSpawner : MonoBehaviour
         {
             canShoot=false;
             cooldownTimer = shootCooldown;
-            
-            /*
-            Vector3 direccionDisparo = new Vector3(
-                mousePosition.x-GameManager.instance.player.transform.position.x, 
-                0, 
-                mousePosition.y - GameManager.instance.player.transform.position.x
-            );
-
-            GameManager.instance.player.GetComponent<PlayerController>().shootingLookPosition = direccionDisparo.normalized;
-            */
-
 
             Ray ray = Camera.main.ScreenPointToRay(mouseScreenPosition.ReadValue<Vector2>());
 
             if(Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, 1 >> 0))
             {
                 mousePosition = hit.point;
-                Debug.Log(mousePosition);
        
             }
 
+            //----Personaje----
             GameManager.instance.player.GetComponent<PlayerController>().isShooting = true; 
-            GameObject projectile = GameManager.instance.instantiateProjectile(mousePosition);   
+            GameManager.instance.player.GetComponent<PlayerController>().shootingLookPosition = new Vector3(mousePosition.x, 1, mousePosition.z); 
+
+            //---Disparo---
+
+            Vector3 playerPosition = new Vector3(GameManager.instance.player.transform.position.x, 0, GameManager.instance.player.transform.position.z);
+            Vector3 clickPosition = new Vector3(mousePosition.x, 0, mousePosition.z);
+            Vector3 direccion = clickPosition - playerPosition; 
+            Vector3 spawnPosition = playerPosition + direccion.normalized; 
+
+            GameObject projectile = GameManager.instance.instantiateProjectile(new Vector3(spawnPosition.x, 1, spawnPosition.z));
+
+            projectile.GetComponent<ProjectileShot>().direction = direccion.normalized;
+            projectile.GetComponent<ProjectileShot>().moving = true;
+               
         }
     }
 }

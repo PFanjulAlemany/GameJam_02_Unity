@@ -28,12 +28,14 @@ public class PlayerController : MonoBehaviour
         if(isShooting)
         {
             
-           // transform.LookAt(shootingLookPosition);   
+           transform.LookAt(shootingLookPosition);   
         }
        else
         {
             characterController.Move(movement * speed * Time.deltaTime);
             transform.LookAt(transform.position+targetLook);
+            
+            Camera.main.transform.position += new Vector3(movementRead.x, 0, movementRead.y) * speed * Time.deltaTime;
         }
     }
 }
