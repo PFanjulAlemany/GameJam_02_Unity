@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,6 +34,7 @@ public class ProjectileSpawner : MonoBehaviour
             canShoot=true; 
             cooldownTimer=0;
             GameManager.instance.player.GetComponent<PlayerController>().isShooting = false; 
+            GameManager.instance.player.GetComponent<animationStateController>().shooting = false;
         }
         
         float clickAttack = shoot.ReadValue<float>();
@@ -62,11 +64,39 @@ public class ProjectileSpawner : MonoBehaviour
             Vector3 direccion = clickPosition - playerPosition; 
             Vector3 spawnPosition = playerPosition + direccion.normalized; 
 
-            GameObject projectile = GameManager.instance.instantiateProjectile(new Vector3(spawnPosition.x, 1, spawnPosition.z));
+            // rotacion projectil manual
 
-            projectile.GetComponent<ProjectileShot>().direction = direccion.normalized;
-            projectile.GetComponent<ProjectileShot>().moving = true;
-               
+            float anguloEuler;
+
+            //anguloEuler = arccos (new Vector2(1 * direccion.x ) + new Vector2(0 * direccion.z));
+
+            float productoEscalar = direccion.normalized.x;
+            anguloEuler = Mathf.Acos(productoEscalar);
+            anguloEuler = anguloEuler * 180 / Mathf.PI; 
+
+            if(direccion.z > 0) 
+                anguloEuler = -anguloEuler + 360;
+            
+            Quaternion anguloQuaternion =  Quaternion.Euler(0,anguloEuler,0);   
+
+            // la rotacion se podía hacer automatica con funciones propias de Unity tipo  Quaternion rotacion = Quaternion.LookRotation(direccion);
+
+            StartCoroutine (instanciarProyectil(direccion, spawnPosition, anguloQuaternion));
+
+            //----Animacion disparo----
+            GameManager.instance.player.GetComponent<animationStateController>().walking = false;
+            GameManager.instance.player.GetComponent<animationStateController>().shooting = true;
+            GameManager.instance.player.GetComponent<animationStateController>().idling = false;
         }
+    }
+
+    IEnumerator instanciarProyectil(Vector3 direccion, Vector3 spawnPosition, Quaternion anguloQuaternion)
+    {
+        yield return new WaitForSeconds(0.3f);
+
+        GameObject projectile = GameManager.instance.instantiateProjectile(new Vector3(spawnPosition.x, 1.6f, spawnPosition.z), anguloQuaternion, false);
+
+        projectile.GetComponent<ProjectileShot>().direction = direccion.normalized;
+        projectile.GetComponent<ProjectileShot>().moving = true;
     }
 }

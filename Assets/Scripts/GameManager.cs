@@ -42,9 +42,10 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public GameObject instantiateProjectile(Vector3 position)
+    public GameObject instantiateProjectile(Vector3 position, Quaternion anguloQuaternion, bool enemy)
     {
-        GameObject projectile = Instantiate(projectilePrefab, position, Quaternion.identity);
+        GameObject projectile = Instantiate(projectilePrefab, position, anguloQuaternion);
+        projectile.GetComponent<ProjectileShot>().isEnemies = enemy; 
         return projectile;
     }
 }

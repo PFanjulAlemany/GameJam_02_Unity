@@ -33,9 +33,24 @@ public class PlayerController : MonoBehaviour
        else
         {
             characterController.Move(movement * speed * Time.deltaTime);
+
             transform.LookAt(transform.position+targetLook);
             
-            Camera.main.transform.position += new Vector3(movementRead.x, 0, movementRead.y) * speed * Time.deltaTime;
+            Camera.main.transform.position = transform.position + new Vector3(0, 24, -18);
+
+            //Animations
+            if(movementRead != Vector2.zero)
+            {
+                GetComponent<animationStateController>().walking = true; 
+                GetComponent<animationStateController>().shooting = false;
+                GetComponent<animationStateController>().idling = false;
+            }
+            else if(movementRead == Vector2.zero)
+            {
+                GetComponent<animationStateController>().walking = false; 
+                GetComponent<animationStateController>().shooting = false;
+                GetComponent<animationStateController>().idling = true;
+            }
         }
     }
 }
